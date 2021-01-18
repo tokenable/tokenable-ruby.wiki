@@ -16,7 +16,7 @@ https://auth.nuxtjs.org/guide/setup
 
 Next, you will need to open your `nuxt.config.js` file, and add the following:
 
-```json
+```js
 {
   auth: {
     strategies: {
