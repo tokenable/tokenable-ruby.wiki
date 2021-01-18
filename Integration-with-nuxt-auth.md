@@ -38,9 +38,17 @@ auth: {
 },
 ```
 
-At this point, Nuxt is setup to work with Tokenable, and all you need is a login form. For example:
+At this point, Nuxt is setup to work with Tokenable, and all you need is a login form. For example, you could create `pages/login`:
 
 ```js
+<template>  
+  <form @submit="userLogin">
+    <input type="email" v-model="email" />
+    <input type="password" v-model="passsword" />
+    <button @click="userLogin">Login</button>
+  </form>
+</template>
+
 <script>
 export default {
   data() {
