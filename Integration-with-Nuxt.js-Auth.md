@@ -57,16 +57,14 @@ At this point, Nuxt is setup to work with Tokenable, and all you need is a login
 export default {
   data() {
     return {
-      login: {
-        email: '',
-        password: ''
-      }
+      email: '',
+      password: ''
     }
   },
   methods: {
     async userLogin() {
       try {
-        let response = await this.$auth.loginWith('local', { data: this.login })
+        let response = await this.$auth.loginWith('local', { data: { email: this.email, password: this.password } })
         console.log(response)
       } catch (err) {
         console.log(err)
