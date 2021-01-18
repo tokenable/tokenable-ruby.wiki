@@ -17,25 +17,28 @@ https://auth.nuxtjs.org/guide/setup
 Next, you will need to open your `nuxt.config.js` file, and add the following:
 
 ```js
-auth: {
-  strategies: {
-    local: {
-      token: {
-        property: 'data.token',
-        required: true,
-        type: 'Bearer',
-      },
-      user: {
-        property: 'user',
-        autoFetch: true,
-      },
-      endpoints: {
-        login: { url: 'http://localhost:3000/api/auth', method: 'post' },
-        user: { url: 'http://localhost:3000/api/user', method: 'get' },
+{
+  ...
+  auth: {
+    strategies: {
+      local: {
+        token: {
+          property: 'data.token',
+          required: true,
+          type: 'Bearer',
+        },
+        user: {
+          property: 'user',
+          autoFetch: true,
+        },
+        endpoints: {
+          login: { url: 'http://localhost:3000/api/auth', method: 'post' },
+          user: { url: 'http://localhost:3000/api/user', method: 'get' },
+        },
       },
     },
   },
-},
+}
 ```
 
 ### Create a login page
